@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Controle de Despesas Pessoais
 
 Projeto de aprendizado em Python para gerenciar despesas pessoais com Flask.
@@ -78,3 +79,7 @@ $env:FLASK_DEBUG = '1'
 - implementar histórico de categorias personalizadas
 - fazer deploy em um serviço como Railway ou Render
 - proteger com HTTPS em produção
+=======
+# finance-flow
+🚀 Desenvolvi o Finance Flow, uma aplicação web para controle financeiro utilizando Python + Flask. O sistema conta com autenticação de usuários, cadastro de despesas, dashboard financeiro e gráficos interativos com Chart.js. Projeto desenvolvido com SQLite, rotas organizadas e boas práticas de backend.
+>>>>>>> 0dade0de86d7fff4d568459d011fadbef5e5c533
