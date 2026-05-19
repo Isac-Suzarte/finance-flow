@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <section>
+    <h2>Entrar</h2>
+    <p>Use o seu nome de usuário e senha para acessar seu painel pessoal.</p>
+
+    <form method="post">
+      <label>Nome de usuário</label>
+      <input type="text" name="username" required />
+
+      <label>Senha</label>
+      <input type="password" name="password" required />
+
+      <button type="submit">Entrar</button>
+    </form>
+  </section>
+{% endblock %}

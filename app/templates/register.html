@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <section>
+    <h2>Criar conta</h2>
+    <p>Cadastre um usuário para salvar suas despesas de forma segura.</p>
+
+    <form method="post">
+      <label>Nome de usuário</label>
+      <input type="text" name="username" required />
+
+      <label>Senha</label>
+      <input type="password" name="password" required />
+
+      <label>Confirmar senha</label>
+      <input type="password" name="confirm" required />
+
+      <button type="submit">Criar conta</button>
+    </form>
+  </section>
+{% endblock %}

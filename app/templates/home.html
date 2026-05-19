@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <section class="hero">
+    <h2>Controle suas despesas e alcance seus objetivos.</h2>
+    <p>Registre gastos, organize categorias e tenha um painel claro para acompanhar suas finanças.</p>
+    <a class="button" href="{{ url_for('main.register') }}">Começar agora</a>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Login seguro</h3>
+        <p>Um ambiente pessoal para cada usuário com acesso exclusivo aos seus dados.</p>
+      </div>
+      <div class="card">
+        <h3>Relatórios rápidos</h3>
+        <p>Veja o total por categoria e identifique onde cortar gastos.</p>
+      </div>
+      <div class="card">
+        <h3>Fácil de usar</h3>
+        <p>Menu simples, formulário rápido e visão clara do seu histórico financeiro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-grid">
+    <div class="feature-card">
+      <h3>Rápido e confiável</h3>
+      <p>Registre gastos em segundos e consulte seu histórico sempre que precisar.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Controle mensal</h3>
+      <p>Veja o total do mês e as categorias mais gastas com relatórios visuais.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Privado para você</h3>
+      <p>Cada usuário vê apenas suas despesas, com login seguro e histórico pessoal.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Como funciona</h3>
+    <p>Crie uma conta, faça login e comece a registrar as despesas do mês. O sistema mantém tudo organizado por usuário.</p>
+  </section>
+{% endblock %}

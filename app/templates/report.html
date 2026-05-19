@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <section>
+    <div class="report-header">
+      <div>
+        <h2>Relatório por Categoria</h2>
+        <p>Veja onde você está gastando mais e compare o impacto de cada categoria.</p>
+      </div>
+      {% if categories %}
+        <div class="summary">{{ categories | length }} categorias</div>
+      {% endif %}
+    </div>
+
+    {% if categories %}
+      <div class="chart-card">
+        <canvas id="reportChart" height="260"></canvas>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Categoria</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for category, total in categories.items() %}
+            <tr>
+              <td>{{ category }}</td>
+              <td>R$ {{ '%.2f' | format(total) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>Sem despesas para gerar relatório. Adicione sua primeira despesa.</p>
+    {% endif %}
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const chartElement = document.getElementById('reportChart');
+      if (!chartElement) {
+        return;
+      }
+
+      fetch('{{ url_for('main.report_data') }}')
+        .then(response => response.json())
+        .then(data => {
+          const labels = Object.keys(data);
+          const values = Object.values(data).map(amount => Number(amount.toFixed(2)));
+
+          new Chart(chartElement, {
+            type: 'doughnut',
+            data: {
+              labels: labels,
+              datasets: [{
+                data: values,
+                backgroundColor: [
+                  '#3751ff', '#61a0ff', '#22c55e', '#f97316', '#facc15', '#ec4899', '#64748b'
+                ],
+                borderColor: '#ffffff',
+                borderWidth: 2,
+              }]
+            },
+            options: {
+              plugins: {
+                legend: {
+                  position: 'bottom',
+                },
+              },
+              responsive: true,
+              maintainAspectRatio: false,
+            }
+          });
+        })
+        .catch(() => {
+          console.warn('Não foi possível carregar os dados do relatório.');
+        });
+    });
+  </script>
+{% endblock %}

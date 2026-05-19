@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <section>
+    <h2>Configurações da conta</h2>
+    <p>Atualize seu nome de usuário ou redefina sua senha.</p>
+
+    <form method="post">
+      <label>Nome de usuário</label>
+      <input type="text" name="username" value="{{ current_user.username }}" required />
+
+      <label>Nova senha</label>
+      <input type="password" name="password" placeholder="Deixe em branco para manter a senha atual" />
+
+      <label>Confirmar nova senha</label>
+      <input type="password" name="confirm" placeholder="Confirme a nova senha" />
+
+      <button type="submit">Salvar alterações</button>
+    </form>
+
+    <section class="card danger-card">
+      <h3>Excluir conta</h3>
+      <p>Ao excluir sua conta, todos os seus dados e despesas serão removidos permanentemente.</p>
+      <form method="post" action="{{ url_for('main.delete_account') }}">
+        <button type="submit">Excluir conta</button>
+      </form>
+    </section>
+  </section>
+{% endblock %}

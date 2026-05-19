@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <section>
+    <div class="report-header">
+      <div>
+        <h2>Perfil</h2>
+        <p>Resumo rápido das suas atividades e contas vinculadas.</p>
+      </div>
+      <div class="summary">{{ total }} despesas registradas</div>
+    </div>
+
+    <div class="card">
+      <h3>Olá, {{ current_user.username }}</h3>
+      <p>Seu perfil está protegido e seu histórico de despesas é pessoal.</p>
+      <ul>
+        <li><strong>Usuário:</strong> {{ current_user.username }}</li>
+        <li><strong>Total de despesas:</strong> {{ total }}</li>
+      </ul>
+    </div>
+  </section>
+{% endblock %}
